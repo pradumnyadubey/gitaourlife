@@ -37,6 +37,7 @@
     form.addEventListener("submit", async (event) => {
       event.preventDefault();
       if (!form.reportValidity()) return;
+      if (form.querySelector('[name="consent"]') && !form.querySelector('[name="consent"]').checked) return;
       const button = form.querySelector('button[type="submit"]');
       const idleLabel = button?.textContent.trim() || "Send Enquiry by Email";
       const status = form.parentElement.querySelector(".form-status");
