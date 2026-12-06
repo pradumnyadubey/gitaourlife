@@ -104,3 +104,13 @@ a:focus-visible,button:focus-visible,summary:focus-visible,input:focus-visible,s
 .plans-grid .plan{min-height:100%}
 button:disabled{opacity:.65;cursor:wait}
 @media(max-width:1100px){.mobile-language-link{display:block;padding:12px 12px 16px;color:#0d6860;font-size:13px;font-weight:700}}
+
+.mobile-group{border-bottom:1px solid #edf2ef}
+.mobile-group summary{list-style:none;display:flex;align-items:center;justify-content:space-between;padding:14px 12px;color:#073f3d;font-size:13px;font-weight:700;cursor:pointer}
+.mobile-group summary::-webkit-details-marker{display:none}
+.mobile-group summary:after{content:"＋";color:#b78a43;font-size:16px}
+.mobile-group[open] summary:after{content:"−"}
+.mobile-group summary.current{color:#0d6860}
+.mobile-submenu{padding:0 0 8px 12px}
+.mobile-submenu a{padding:11px 12px 11px 18px;font-size:12px;color:#536b68;border-bottom:0}
+.mobile-submenu a[aria-current=page]{border-radius:9px}
