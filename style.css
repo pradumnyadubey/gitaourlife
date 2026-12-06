@@ -97,3 +97,10 @@ a:focus-visible,button:focus-visible,summary:focus-visible,input:focus-visible,s
  .gallery-grid{gap:10px}
 }
 @media(prefers-reduced-motion:reduce){.whatsapp,.card,.btn{transition:none}}
+
+.mobile-language-link{display:none}
+.form-honeypot{position:absolute!important;left:-10000px!important;width:1px!important;height:1px!important;overflow:hidden!important}
+.plans-grid{align-items:stretch}
+.plans-grid .plan{min-height:100%}
+button:disabled{opacity:.65;cursor:wait}
+@media(max-width:1100px){.mobile-language-link{display:block;padding:12px 12px 16px;color:#0d6860;font-size:13px;font-weight:700}}
