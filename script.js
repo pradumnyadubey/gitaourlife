@@ -26,9 +26,11 @@
       link.setAttribute("aria-current", "page");
       const dropdown = link.closest(".dropdown");
       if (dropdown) dropdown.querySelector("summary")?.classList.add("current");
+      const mobileGroup = link.closest(".mobile-group");
+      if (mobileGroup) { mobileGroup.open = true; mobileGroup.querySelector("summary")?.classList.add("current"); }
     }
   });
-  document.querySelectorAll(".dropdown summary").forEach((summary) => {
+  document.querySelectorAll(".dropdown summary, .mobile-group summary").forEach((summary) => {
     summary.addEventListener("keydown", (event) => { if (event.key === "Escape") summary.parentElement.open = false; });
   });
   document.querySelectorAll(".email-form").forEach((form) => {
