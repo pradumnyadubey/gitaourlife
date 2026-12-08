@@ -51,7 +51,7 @@
         const wasYatra = data.source === "braj-yatra-interest";
         form.reset();
         if (status) {
-          status.textContent = document.documentElement.lang.startsWith("hi") ? "धन्यवाद। आपकी पूछताछ संस्थान को ईमेल कर दी गई है और सुरक्षित रूप से दर्ज की गई है।" : "Thank you. Your enquiry has been emailed to the Sansthan and securely recorded.";
+          status.textContent = result.notificationSent === false ? (document.documentElement.lang.startsWith("hi") ? "आपकी पूछताछ सुरक्षित रूप से दर्ज हो गई है, लेकिन ईमेल सूचना नहीं भेजी जा सकी। कृपया तत्काल उत्तर के लिए WhatsApp या फ़ोन से संपर्क करें।" : "Your enquiry was recorded, but the email notification could not be sent. Please contact RVSS by WhatsApp or phone if you need an immediate response.") : (document.documentElement.lang.startsWith("hi") ? "धन्यवाद। आपकी पूछताछ संस्थान को ईमेल कर दी गई है और सुरक्षित रूप से दर्ज की गई है।" : "Thank you. Your enquiry has been emailed to the Sansthan and securely recorded.");
           status.classList.add("success");
           if (wasYatra) { const link = document.createElement("a"); link.href = "https://wa.me/919619099639?text=" + encodeURIComponent("Namaste, I have submitted my interest in the next Braj Yatra. My reference is " + (result.reference || "pending") + ". Please share updates when dates are confirmed."); link.target = "_blank"; link.rel = "noopener noreferrer"; link.textContent = document.documentElement.lang.startsWith("hi") ? "व्हाट्सऐप पर भी संदेश भेजें" : "Also send a WhatsApp message"; link.className = "btn secondary"; status.append(document.createElement("br"), link); }
         }
