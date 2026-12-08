@@ -48,10 +48,12 @@
         const response = await fetch("/api/contact", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(data) });
         const result = await response.json().catch(() => ({}));
         if (!response.ok || !result.ok) throw new Error(result.error || (document.documentElement.lang.startsWith("hi") ? "पूछताछ भेजी नहीं जा सकी।" : "Unable to send your enquiry."));
+        const wasYatra = data.source === "braj-yatra-interest";
         form.reset();
         if (status) {
-          status.textContent = document.documentElement.lang.startsWith("hi") ? "धन्यवाद। आपकी पूछताछ संस्थान के ईमेल इनबॉक्स पर भेज दी गई है।" : "Thank you. Your enquiry has been sent to the Sansthan’s email inbox.";
+          status.textContent = document.documentElement.lang.startsWith("hi") ? "धन्यवाद। आपकी पूछताछ संस्थान को ईमेल कर दी गई है और सुरक्षित रूप से दर्ज की गई है।" : "Thank you. Your enquiry has been emailed to the Sansthan and securely recorded.";
           status.classList.add("success");
+          if (wasYatra) { const link = document.createElement("a"); link.href = "https://wa.me/919619099639?text=" + encodeURIComponent("Namaste, I have submitted my interest in the next Braj Yatra. My reference is " + (result.reference || "pending") + ". Please share updates when dates are confirmed."); link.target = "_blank"; link.rel = "noopener noreferrer"; link.textContent = document.documentElement.lang.startsWith("hi") ? "व्हाट्सऐप पर भी संदेश भेजें" : "Also send a WhatsApp message"; link.className = "btn secondary"; status.append(document.createElement("br"), link); }
         }
       } catch (error) {
         if (status) {
